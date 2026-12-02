@@ -1,0 +1,3 @@
+question_id,baseline,answer,used_tool,eval_type,llm_label,retrieval_correct,llm_label_runs
+scene_001_checkpoint_01_recent,format_example_only,FORMAT EXAMPLE ONLY: replace this text with your model's answer.,False,A,PARSE_FAIL,True,[]
+scene_001_checkpoint_01_prior,format_example_only,FORMAT EXAMPLE ONLY: replace this text with your model's answer.,True,B,PARSE_FAIL,True,[]

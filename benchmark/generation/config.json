@@ -1,0 +1,18 @@
+{
+  "model": "gpt-5-mini",
+  "base_url": "https://api.openai.com/v1",
+  "embedding_model": "text-embedding-3-small",
+  "requested_temperature": 0.0,
+  "requested_seed": 0,
+  "window_messages": 16,
+  "retrieval_top_k": 20,
+  "preview_top_k": 10,
+  "msr_recent_answer_mode": "support_guided",
+  "msr_prior_query_mode": "support_exchange_first",
+  "msr_answer_grounding_mode": "retrieved_only",
+  "msr_visible_answer_top_k": 5,
+  "msr_prior_rerank_pool_k": 40,
+  "msr_prior_dynamic_top_k_max": 40,
+  "msr_prior_support_neighborhood_radius": 2,
+  "gate_max_retrieval_calls": 1
+}

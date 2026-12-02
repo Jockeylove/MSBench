@@ -1,0 +1,2 @@
+{"question_id": "scene_001_checkpoint_01_recent", "baseline": "format_example_only", "answer": "FORMAT EXAMPLE ONLY: replace this text with your model's answer.", "used_tool": false}
+{"question_id": "scene_001_checkpoint_01_prior", "baseline": "format_example_only", "answer": "FORMAT EXAMPLE ONLY: replace this text with your model's answer.", "used_tool": true}

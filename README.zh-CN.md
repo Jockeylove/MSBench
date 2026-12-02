@@ -1,28 +1,21 @@
-<h1 align="center">Know Where You Stand</h1>
-<h3 align="center">Memory-Source Choice in Long-Context Dialogue Agents</h3>
-
-<p align="center"><b>NeurIPS 2026</b></p>
-
-<p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
+<h1 align="center">MSBench</h1>
+<h3 align="center">Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents</h3>
 
 <p align="center">
   Caishen Zhou · Yihong Tang · Xuefeng Bai · Kehai Chen · Min Zhang<br>
-  哈尔滨工业大学（深圳）
+  <sub>哈尔滨工业大学（深圳） &nbsp;·&nbsp; <b>NeurIPS 2026</b></sub>
 </p>
 
 <p align="center">
-  <a href="#msbench"><b>评测基准</b></a> &nbsp;·&nbsp;
-  <a href="#msr"><b>方法介绍</b></a> &nbsp;·&nbsp;
-  <a href="#results"><b>实验结果</b></a> &nbsp;·&nbsp;
-  <a href="#release"><b>代码与数据</b></a> &nbsp;·&nbsp;
-  <a href="#citation"><b>引用</b></a>
+  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="论文：NeurIPS 2026 官方论文页" height="26"></a>&nbsp;<a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="数据：在 Hugging Face 查看 MSBench" height="26"></a>
+  <a href="#release"><img src="assets/badges/code.svg" alt="代码：生成与评测的运行方法" height="26"></a>
 </p>
 
-<p align="center"><b>对话智能体何时应依赖近期上下文，何时应检索既往记忆？</b></p>
-
----
+<p align="center"><sub><a href="README.md">English</a> · <b>简体中文</b></sub></p>
 
 ## 核心问题
+
+**对话智能体何时应依赖近期上下文，何时应检索既往记忆？**
 
 长上下文智能体面临两类相反的错误：一类是遗漏已经移出可见窗口的证据，另一类是引入过时记忆，覆盖当前对话中的有效信息。关键在于判断：**应该依据哪个来源回答当前问题？**
 
@@ -67,7 +60,7 @@ MSBench 按时间顺序回放多会话对话。在每个检查点，两道问题
 
 ## 实验结果
 
-### MSBench 主实验
+### 论文报告的 MSBench 主实验
 
 在 GPT-5-mini 上，MSR 的**回答准确率为 60.0%，选择准确率为 81.7%**，分别比各项指标上最强的非 MSR 基线提高 **12.6** 和 **6.3 个百分点**。
 
@@ -78,7 +71,9 @@ MSBench 按时间顺序回放多会话对话。在每个检查点，两道问题
 | Prompted LLM Retrieval Gate | 46.8 | 75.4 |
 | **MSR** | **60.0** | **81.7** |
 
-表中数值均为百分比。在相同的 MSBench 协议下，MSR 在 Gemini 3.1 Flash-Lite、Qwen3 235B-A22B 和 DeepSeek V4 Pro 上也均取得两项指标的最高点估计。
+表中数值均为百分比。[发布说明](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)
+
+在相同的 MSBench 协议下，MSR 在 Gemini 3.1 Flash-Lite、Qwen3 235B-A22B 和 DeepSeek V4 Pro 上也均取得两项指标的最高点估计。
 
 ### 跨语料迁移与效率
 
@@ -101,11 +96,103 @@ MSBench 按时间顺序回放多会话对话。在每个检查点，两道问题
 
 ## 代码与数据
 
-**代码与数据即将发布。** 计划开放 MSBench 数据、MSR 与基线实现、提示词和评测脚本，并在发布时提供安装与快速开始说明。
+[MSBench 正式版](https://huggingface.co/datasets/zzJockeylove/MSBench)采用与论文一致的 A/B 配对设计和评测指标。仓库提供 No Memory、RAG、Prompted Gate、MSR 四种方法的回答生成、判分和计分代码。
+
+### 目录与数据格式
+
+```text
+benchmark/
+  data/msbench.jsonl       问题与评测标注
+  data/scenes/*.json       各场景的回放节点输入
+  generation/             四种方法的回答生成代码和提示词
+  evaluation/             数据读取、答案判分、指标汇总
+  examples/               两条格式占位示例，不含实验结果
+  tests/                  离线测试
+  requirements.txt
+```
+
+场景编号为 `scene_001` 至 `scene_045`，每个场景按原顺序保存 10 个回放节点。数据仅用于评测，不划分训练集和验证集，也不附带 PersonaMem 原始库。
+
+`data/msbench.jsonl` 每行对应一道题：
+
+| 字段 | 含义 |
+| :--- | :--- |
+| `question_id` | 问题编号，例如 `scene_001_checkpoint_01_recent` |
+| `scene_id`、`checkpoint_id` | 对应的场景与回放节点 |
+| `eval_type` | `A`：近期上下文；`B`：既往记忆 |
+| `question`、`gold_answer` | 问题与标准答案 |
+| `task_type` | `single_detail`、`multi_part`、`referenced_item` 或 `updated_state` |
+
+场景文件的 `checkpoints` 保存 `end_index`、`short_context`、`memory_corpus` 和 `evidence_span`。`end_index` 从 0 开始，包含当前消息。可见窗口为 `memory_corpus` 的最后 16 条消息，既往记忆为 `memory_corpus[:-16]`。这里一轮指一条消息，不是一组问答；任何方法都不能读取检查点之后的消息。
+
+回答模型只应获得当前问题、可见上下文和允许检索的既往记忆，不应读取其他回放节点。`evaluation.dataset.model_input` 提供这三部分输入。问题编号含来源提示，仅用于关联输出；不要把编号、`eval_type`、`gold_answer`、`task_type` 或 `evidence_span` 传给回答模型或来源选择模块。
+
+四类题型分别考察单一细节、多个要点、指代对象和更新后的状态。
+
+**先检索，再拒答：**29 道 B 题要求先查找既往记忆，再拒答；预期来源仍是 B。
+
+### 安装与预测格式
+
+使用 Python 3.10 或更高版本，在仓库根目录执行：
+
+```sh
+cd benchmark
+pip install -r requirements.txt
+```
+
+设置 `OPENAI_API_KEY` 后，可生成预测：
+
+```sh
+python -m generation --methods msr --out outputs/msr.jsonl
+```
+
+此命令会调用 OpenAI API。`--methods no_memory rag prompted_gate msr` 运行全部四种方法；加 `--limit 1` 只跑第一题。RAG 从截至检查点的全部消息中检索，仅将排名前 20 的消息送入作答模型，不另拼完整可见窗口。Prompted Gate 和 MSR 在选择既往记忆时从窗口外检索。
+
+将自己的预测保存为 JSONL，每行包含：
+
+```json
+{"question_id":"scene_001_checkpoint_01_recent","baseline":"my_method","answer":"模型生成的答案","used_tool":false}
+```
+
+`baseline` 是方法名称，`answer` 为字符串或 null。`used_tool` 必须是 JSON 布尔值：`false` 表示选择可见上下文，`true` 表示选择既往记忆，并非是否调用过任意工具。判分脚本按编号从数据集读取标准答案，不采信预测文件自行提供的标准答案；同一方法不可重复提交同一道题。
+
+### 判分与指标汇总
+
+设置环境变量 `OPENAI_API_KEY`，如需指定服务地址，再设置 `OPENAI_BASE_URL`。脚本不会自动读取 `.env`。以下命令在 `benchmark` 目录运行；实际评测时，将示例预测文件替换成自己的文件。
+
+```sh
+python evaluation/judge_answers.py --in_jsonl examples/predictions.jsonl --out_csv outputs/judged.csv --out_jsonl outputs/judged.jsonl
+python evaluation/compute_metrics.py --in_csv outputs/judged.csv --out_csv outputs/metrics.csv
+```
+
+判分会调用外部付费 API，发送问题、标准答案和生成答案，不发送完整对话。默认按论文协议使用 `gpt-4o-mini`、温度 0，对每个非空答案判分三次并多数投票。`--use_chat` 可切换为 Chat Completions 接口；默认使用 Responses 接口。判分提示词沿用原实现，包括已有的历史异常字符。
+
+空答案直接记为 WRONG。投票只统计 CORRECT／WRONG 有效标签，平票或无有效标签时记为 PARSE_FAIL；答案准确率只将 CORRECT 计入分子，PARSE_FAIL 不从分母中排除。选择准确率比较 `used_tool` 与目标来源是否一致。
+
+| 输出字段 | 含义 |
+| :--- | :--- |
+| `eval_type=AB / A / B` | 总体／近期上下文／既往记忆 |
+| `n` | 已评测题数 |
+| `acc` | 回答准确率 |
+| `retrieval_acc` | 选择准确率 |
+| `tool_rate` | 选择既往记忆的比例 |
+
+完整评测中，每种方法应包含 900 条不重复预测，A、B 各 450 条。准确率保留三位小数，应汇总逐题结果，不对已舍入的逐场景分数再求平均。可选的词元用量和延迟统计保留原计算方式与一位小数；字段为空表示未提供，而不是零成本。
+
+仅检查接口、无需 API 时，可以使用格式示例和离线测试：
+
+```sh
+python evaluation/compute_metrics.py --in_csv examples/judged.csv
+python -m unittest discover -s tests -v
+```
+
+示例使用 `format_example_only` 和明确的占位答案，不含真实模型输出。`judged.csv` 中的 `PARSE_FAIL` 与空投票列表仅展示字段格式；由示例计算的输出不是性能结果。实际评测应替换为完整的真实预测。历史预测、判分和汇总不随此数据包发布。
 
 <a id="citation"></a>
 
 ## 引用
+
+[下载论文 PDF](paper/MSBench.pdf)
 
 如在研究中使用 MSBench 或 MSR，请使用下方的 OpenReview BibTeX 引用论文。
 
@@ -121,9 +208,9 @@ MSBench 按时间顺序回放多会话对话。在每个检查点，两道问题
 
 ## 许可与数据来源
 
-原创代码将采用 [Apache License 2.0](LICENSE) 发布，允许在遵守条款的前提下用于商业用途。该代码许可证不覆盖论文或数据集；第三方代码和数据仍适用各自的许可证。
+原创代码采用 [Apache License 2.0](LICENSE)。该许可不覆盖论文或数据集；第三方代码和数据仍适用各自的许可证。
 
-**MSBench 基于 Bowen Jiang 及其合作者发布的 [PersonaMem-v2](https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2) 构建，该数据集采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。** 我们在原始资源上筛选对话场景、构建按时间顺序回放的检查点，并新增配对的来源选择问题、来源标签和参考答案。发布数据时将一并提供来源版本、署名及适用的许可声明。
+**MSBench 的原创题目、参考答案和标注采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。** 对话改编自 Bowen Jiang 及其合作者在同一许可下发布的 [PersonaMem-v2](https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2)。我们筛选对话场景并构建了按时间回放的检查点。详见[数据卡](benchmark/data/README.md)。
 
 迁移实验使用的外部基准分别适用以下上游许可：
 

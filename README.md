@@ -1,28 +1,21 @@
-<h1 align="center">Know Where You Stand</h1>
-<h3 align="center">Memory-Source Choice in Long-Context Dialogue Agents</h3>
-
-<p align="center"><b>NeurIPS 2026</b></p>
-
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+<h1 align="center">MSBench</h1>
+<h3 align="center">Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents</h3>
 
 <p align="center">
   Caishen Zhou · Yihong Tang · Xuefeng Bai · Kehai Chen · Min Zhang<br>
-  Harbin Institute of Technology, Shenzhen
+  <sub>Harbin Institute of Technology, Shenzhen &nbsp;·&nbsp; <b>NeurIPS 2026</b></sub>
 </p>
 
 <p align="center">
-  <a href="#msbench"><b>Benchmark</b></a> &nbsp;·&nbsp;
-  <a href="#msr"><b>Method</b></a> &nbsp;·&nbsp;
-  <a href="#results"><b>Results</b></a> &nbsp;·&nbsp;
-  <a href="#release"><b>Code &amp; Data</b></a> &nbsp;·&nbsp;
-  <a href="#citation"><b>Citation</b></a>
+  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="Paper: NeurIPS 2026" height="26"></a>&nbsp;<a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="Dataset: MSBench on Hugging Face" height="26"></a>
+  <a href="#release"><img src="assets/badges/code.svg" alt="Code: generation and evaluation instructions" height="26"></a>
 </p>
 
-<p align="center"><b>When should a dialogue agent stay with recent context, and when should it retrieve prior memory?</b></p>
-
----
+<p align="center"><sub><b>English</b> · <a href="README.zh-CN.md">简体中文</a></sub></p>
 
 ## Overview
+
+**When should a dialogue agent stay with recent context, and when should it retrieve prior memory?**
 
 Long-context agents face two competing errors: missing evidence that has left the visible window, and retrieving stale memory that overrides the current conversation. The key decision is **which source should support the answer**.
 
@@ -67,7 +60,7 @@ The hidden preview informs source monitoring rather than being passed directly t
 
 ## Results
 
-### Main comparison on MSBench
+### Main comparison reported in the paper
 
 On GPT-5-mini, MSR reaches **60.0% Answer Accuracy** and **81.7% Selection Accuracy**. These exceed the strongest non-MSR result for each metric by **12.6** and **6.3 percentage points**, respectively.
 
@@ -78,7 +71,9 @@ On GPT-5-mini, MSR reaches **60.0% Answer Accuracy** and **81.7% Selection Accur
 | Prompted LLM Retrieval Gate | 46.8 | 75.4 |
 | **MSR** | **60.0** | **81.7** |
 
-All values are percentages. MSR also achieves the highest point estimates on both metrics with Gemini 3.1 Flash-Lite, Qwen3 235B-A22B, and DeepSeek V4 Pro under the shared MSBench protocol.
+All values are percentages. [Release notes](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)
+
+MSR also achieves the highest point estimates on both metrics with Gemini 3.1 Flash-Lite, Qwen3 235B-A22B, and DeepSeek V4 Pro under the shared MSBench protocol.
 
 ### Transfer and efficiency
 
@@ -101,11 +96,103 @@ MSR also leads on Answer and Selection Accuracy in the **LoCoMo and QMSum source
 
 ## Code & Data
 
-**Code and data are coming soon.** The planned release includes MSBench data, MSR and baseline implementations, prompts, and evaluation scripts. Installation and quick-start instructions will accompany the release.
+The [official MSBench release](https://huggingface.co/datasets/zzJockeylove/MSBench) uses the A/B pairing design and evaluation metrics described in the paper. This repository includes answer generation for No Memory, RAG, Prompted Gate, and MSR, plus answer judging and scoring.
+
+### Layout and data format
+
+```text
+benchmark/
+  data/msbench.jsonl       Questions and evaluation targets
+  data/scenes/*.json       Replay-checkpoint inputs for each scene
+  generation/             Four answer-generation policies and their prompts
+  evaluation/             Input loading, answer judging, metric aggregation
+  examples/               Two format-only placeholder examples
+  tests/                  Offline tests
+  requirements.txt
+```
+
+Scenes are numbered `scene_001` through `scene_045`, each with 10 checkpoints in their original order. This is evaluation-only data: no training/validation split or full upstream PersonaMem collection is included.
+
+Each line of `data/msbench.jsonl` is one question:
+
+| Field | Meaning |
+| :--- | :--- |
+| `question_id` | e.g. `scene_001_checkpoint_01_recent` |
+| `scene_id`, `checkpoint_id` | Associated scene and replay checkpoint |
+| `eval_type` | `A`: recent context; `B`: prior memory |
+| `question`, `gold_answer` | Question and reference answer |
+| `task_type` | `single_detail`, `multi_part`, `referenced_item`, or `updated_state` |
+
+Scene `checkpoints` retain `end_index`, `short_context`, `memory_corpus`, and `evidence_span`. `end_index` is a zero-based inclusive message index. The visible window is the last 16 messages of `memory_corpus`; prior memory is `memory_corpus[:-16]`. One turn means one stored message, not a user–assistant exchange. No method has access to future messages.
+
+The answering model receives only the current question, visible context, and permitted prior memory, not other checkpoints. `evaluation.dataset.model_input` returns these inputs. IDs reveal the target source and are for joining outputs only; do not pass IDs, `eval_type`, `gold_answer`, `task_type`, or `evidence_span` to an answering model or source selector.
+
+The four families describe a single detail, multiple answer components, a referenced item, or an updated state.
+
+**Retrieve then abstain:** 29 B questions call for retrieving prior memory and then declining to answer. The expected source is still B.
+
+### Setup and prediction format
+
+Use Python 3.10+ and run from the repository root:
+
+```sh
+cd benchmark
+pip install -r requirements.txt
+```
+
+With `OPENAI_API_KEY` set, generate predictions for one method:
+
+```sh
+python -m generation --methods msr --out outputs/msr.jsonl
+```
+
+This calls the OpenAI API. Use `--methods no_memory rag prompted_gate msr` for all four or `--limit 1` for the first question. RAG ranks all messages up to the checkpoint and sends only the top 20 to the answer model; it does not append the entire visible window. Prompted Gate and MSR retrieve from outside the visible window when they choose prior memory.
+
+Save predictions as JSONL, with one object per line:
+
+```json
+{"question_id":"scene_001_checkpoint_01_recent","baseline":"my_method","answer":"Your generated answer","used_tool":false}
+```
+
+`baseline` names your method, and `answer` is a string or null. `used_tool` must be a JSON boolean: false selects visible context; true selects prior memory. It does not represent arbitrary tool use. The judge loads reference answers from the dataset rather than trusting targets supplied in predictions. Each method/question pair must be unique.
+
+### Judging and metrics
+
+Set `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`. Local `.env` files are not loaded automatically. Run the following from `benchmark`, replacing the example predictions with your own file:
+
+```sh
+python evaluation/judge_answers.py --in_jsonl examples/predictions.jsonl --out_csv outputs/judged.csv --out_jsonl outputs/judged.jsonl
+python evaluation/compute_metrics.py --in_csv outputs/judged.csv --out_csv outputs/metrics.csv
+```
+
+Judging makes paid external API calls and sends the question, reference answer, and generated answer, not the full dialogue. The paper defaults are `gpt-4o-mini`, temperature 0, and three judgments per non-empty answer with majority voting. Use `--use_chat` for Chat Completions instead of the default Responses interface. The original judge prompt is retained, including historical character artifacts.
+
+Empty answers are WRONG without an API call. Voting counts valid CORRECT/WRONG labels; ties or no valid labels produce PARSE_FAIL. Only CORRECT contributes to answer accuracy's numerator; PARSE_FAIL remains in the denominator. Selection accuracy compares `used_tool` with the target source.
+
+| Output field | Meaning |
+| :--- | :--- |
+| `eval_type=AB / A / B` | Overall / recent context / prior memory |
+| `n` | Number of evaluated questions |
+| `acc` | Answer Accuracy |
+| `retrieval_acc` | Selection Accuracy |
+| `tool_rate` | Fraction selecting prior memory |
+
+A complete evaluation requires 900 unique predictions per method, 450 A and 450 B. Accuracy is printed to three decimals; aggregate per-item results rather than averaging rounded scene scores. Optional token and latency statistics retain the original computation and one-decimal formatting. Empty cost fields mean not supplied, not zero.
+
+To check the interface without API calls, use the format-only examples and offline tests:
+
+```sh
+python evaluation/compute_metrics.py --in_csv examples/judged.csv
+python -m unittest discover -s tests -v
+```
+
+Examples use `format_example_only` and explicit placeholder answers, not model outputs. `PARSE_FAIL` and empty vote lists in `judged.csv` illustrate the schema only; metrics computed from these fixtures are not performance results. Replace them with complete real predictions for evaluation. Historical predictions, judgments, and aggregate results are not included in this package.
 
 <a id="citation"></a>
 
 ## Citation
+
+[Download the paper (PDF)](paper/MSBench.pdf)
 
 If you use MSBench or MSR in your research, please cite the paper using the OpenReview BibTeX below.
 
@@ -121,9 +208,9 @@ If you use MSBench or MSR in your research, please cite the paper using the Open
 
 ## Licensing & Data Attribution
 
-Our original code will be released under the [Apache License 2.0](LICENSE), which permits commercial use subject to its terms. This code license does not cover the paper or datasets. Third-party code and data remain subject to their respective licenses.
+The original code is licensed under the [Apache License 2.0](LICENSE). This license does not cover the paper or datasets. Third-party code and data remain subject to their respective licenses.
 
-**MSBench is derived from [PersonaMem-v2](https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2), released by Bowen Jiang and collaborators under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** We select dialogue scenes, construct chronological replay checkpoints, and add paired source-choice questions, source labels, and reference answers. These are our modifications to the source resource. The data release will include source-version information and the applicable attribution and license notices.
+**MSBench's original questions, reference answers, and evaluation labels are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** The dialogues are adapted from [PersonaMem-v2](https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2) by Bowen Jiang and collaborators, also under CC BY 4.0. We selected scenes and constructed chronological replay checkpoints. See the [dataset card](benchmark/data/README.md).
 
 The external benchmarks used in our transfer experiments have separate upstream terms:
 
