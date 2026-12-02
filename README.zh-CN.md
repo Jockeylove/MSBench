@@ -1,17 +1,17 @@
-<h1 align="center">MSBench</h1>
-<h3 align="center">Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents</h3>
+<p><strong>MSBench</strong> &nbsp;·&nbsp; NeurIPS 2026 &nbsp;·&nbsp; <a href="README.md" lang="en">English</a></p>
 
-<p align="center">
-  Caishen Zhou · Yihong Tang · Xuefeng Bai · Kehai Chen · Min Zhang<br>
-  <sub>哈尔滨工业大学（深圳） &nbsp;·&nbsp; <b>NeurIPS 2026</b></sub>
+<h1>Know Where You Stand: Memory-Source Choice<br>in&nbsp;Long-Context Dialogue&nbsp;Agents</h1>
+
+<p>
+  Caishen&nbsp;Zhou, Yihong&nbsp;Tang, Xuefeng&nbsp;Bai, Kehai&nbsp;Chen, Min&nbsp;Zhang<br>
+  <sub>哈尔滨工业大学（深圳）</sub>
 </p>
 
-<p align="center">
-  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="论文：NeurIPS 2026 官方论文页" height="26"></a>&nbsp;<a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="数据：在 Hugging Face 查看 MSBench" height="26"></a>
-  <a href="#release"><img src="assets/badges/code.svg" alt="代码：生成与评测的运行方法" height="26"></a>
+<p>
+  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="论文：NeurIPS 2026 官方论文页" height="26"></a>
+  <a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="数据：在 Hugging Face 查看 MSBench" height="26"></a>
+  <a href="#quickstart"><img src="assets/badges/quickstart.svg" alt="快速开始：安装并运行 MSBench" height="26"></a>
 </p>
-
-<p align="center"><sub><a href="README.md">English</a> · <b>简体中文</b></sub></p>
 
 ## 核心问题
 
@@ -60,48 +60,21 @@ MSBench 按时间顺序回放多会话对话。在每个检查点，两道问题
 
 ## 实验结果
 
-### 论文报告的 MSBench 主实验
-
-在 GPT-5-mini 上，MSR 的**回答准确率为 60.0%，选择准确率为 81.7%**，分别比各项指标上最强的非 MSR 基线提高 **12.6** 和 **6.3 个百分点**。
-
-| 方法 | 回答准确率 | 选择准确率 |
-| :--- | ---: | ---: |
-| No Memory | 28.0 | 50.0 |
-| RAG | 47.4 | 50.0 |
-| Prompted LLM Retrieval Gate | 46.8 | 75.4 |
-| **MSR** | **60.0** | **81.7** |
-
-表中数值均为百分比。[发布说明](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)
-
-在相同的 MSBench 协议下，MSR 在 Gemini 3.1 Flash-Lite、Qwen3 235B-A22B 和 DeepSeek V4 Pro 上也均取得两项指标的最高点估计。
-
-### 跨语料迁移与效率
-
-<table>
-  <tr>
-    <th align="center">LongMemEval-M 迁移评测</th>
-    <th align="center">记忆系统参考比较</th>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/longmemeval-transfer.png" width="100%" alt="LongMemEval-M 来源选择迁移设定下的回答准确率与选择准确率。"></td>
-    <td width="50%"><img src="assets/memory-system-references.png" width="100%" alt="不同记忆系统在 MSBench 上的回答准确率、每题 token 开销与时延。"></td>
-  </tr>
-</table>
-
-左图在 LongMemEval-M 上沿用 MSBench 的可见上下文与既往记忆边界；右图报告各记忆系统在各自配置下的 MSBench 结果。
-
-在 **LoCoMo 和 QMSum 的来源选择评测**中，MSR 同样取得最高的回答准确率和选择准确率。在受控成本比较中，其每题时延与提示式门控接近。**拒答扩展**则改善了不可回答问题上的动作决策，同时保持对可回答问题的响应。
+<p align="center">
+  <a href="assets/main-results-table-2.png"><img src="assets/main-results-table-2.png" width="100%" alt="论文表 2 原图：No Memory、RAG、Prompted Gate 与 MSR 在 GPT-5-mini、Gemini 3.1 Flash-Lite、Qwen3 235B-A22B 和 DeepSeek V4 Pro 上的回答准确率及选源准确率。"></a>
+</p>
 
 <a id="release"></a>
 
 ## 代码与数据
 
-[MSBench 正式版](https://huggingface.co/datasets/zzJockeylove/MSBench)采用与论文一致的 A/B 配对设计和评测指标。仓库提供 No Memory、RAG、Prompted Gate、MSR 四种方法的回答生成、判分和计分代码。
+[MSBench 正式版](https://huggingface.co/datasets/zzJockeylove/MSBench)采用与论文一致的 A/B 配对设计和评测指标（[发布说明](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)）。仓库提供 No Memory、RAG、Prompted Gate、MSR 四种方法的回答生成、判分和计分代码。
 
 ### 目录与数据格式
 
 ```text
 benchmark/
+  msbench.py               生成、判分与汇总的统一入口
   data/msbench.jsonl       问题与评测标注
   data/scenes/*.json       各场景的回放节点输入
   generation/             四种方法的回答生成代码和提示词
@@ -131,7 +104,9 @@ benchmark/
 
 **先检索，再拒答：**29 道 B 题要求先查找既往记忆，再拒答；预期来源仍是 B。
 
-### 安装与预测格式
+<a id="quickstart"></a>
+
+### 快速开始
 
 使用 Python 3.10 或更高版本，在仓库根目录执行：
 
@@ -140,13 +115,21 @@ cd benchmark
 pip install -r requirements.txt
 ```
 
-设置 `OPENAI_API_KEY` 后，可生成预测：
+在终端设置环境变量 `OPENAI_API_KEY` 后，直接在 `benchmark/` 目录依次运行以下三条命令，即可用 MSR 生成回答、判分并汇总答案准确率与选源准确率：
 
 ```sh
-python -m generation --methods msr --out outputs/msr.jsonl
+python -m msbench generate --methods msr
+python -m msbench judge
+python -m msbench score
 ```
 
-此命令会调用 OpenAI API。`--methods no_memory rag prompted_gate msr` 运行全部四种方法；加 `--limit 1` 只跑第一题。RAG 从截至检查点的全部消息中检索，仅将排名前 20 的消息送入作答模型，不另拼完整可见窗口。Prompted Gate 和 MSR 在选择既往记忆时从窗口外检索。
+**换方法只改第一条命令。** 可选 `no_memory`（无记忆）、`rag`、`prompted_gate`（提示词门控）或 `msr`；要比较四种方法，就写 `--methods no_memory rag prompted_gate msr`。无记忆方法只看可见窗口。RAG 从截至检查点已披露的消息中检索，仅将排名前 20 的消息送入作答模型，不另拼完整窗口。Prompted Gate 和 MSR 选择既往记忆时，从窗口外检索。
+
+**中断后，原样重跑即可。** 每完成一个「方法＋题目」，回答就写入 `outputs/predictions.jsonl`；判分则每完成一票就存入 `outputs/judged.votes.sqlite3`。例如三票已存两票，续跑只补第三票。可以先加 `--limit 2` 跑一对 A/B 题，再去掉限制或在同一目录追加方法。后两条命令自动处理目录中的所有方法，`outputs/metrics.csv` 分别列出每种方法的总体、A 类和 B 类结果。只有缺失的生成或判分工作需要付费调用，汇总完全离线。
+
+请保留整个运行目录，同一时间只运行一个写入命令。中断时已经发出、但尚未保存的请求可能重试。如需独立运行另一组实验，在三条命令末尾都加上例如 `--run-dir runs/comparison`。旧版已保存的回答和逐票判分也可继续使用，前提是数据和配置一致，并指向原来的文件。
+
+### 预测格式与自定义输入
 
 将自己的预测保存为 JSONL，每行包含：
 
@@ -158,14 +141,14 @@ python -m generation --methods msr --out outputs/msr.jsonl
 
 ### 判分与指标汇总
 
-设置环境变量 `OPENAI_API_KEY`，如需指定服务地址，再设置 `OPENAI_BASE_URL`。脚本不会自动读取 `.env`。以下命令在 `benchmark` 目录运行；实际评测时，将示例预测文件替换成自己的文件。
+上面的三条命令会自动使用同一个运行目录。如果要评测自己方法生成的预测文件，也可以显式指定路径：
 
 ```sh
-python evaluation/judge_answers.py --in_jsonl examples/predictions.jsonl --out_csv outputs/judged.csv --out_jsonl outputs/judged.jsonl
-python evaluation/compute_metrics.py --in_csv outputs/judged.csv --out_csv outputs/metrics.csv
+python evaluation/judge_answers.py --in_jsonl my_predictions.jsonl --out_csv runs/custom/judged.csv --out_jsonl runs/custom/judged.jsonl
+python evaluation/compute_metrics.py --in_csv runs/custom/judged.csv --out_csv runs/custom/metrics.csv
 ```
 
-判分会调用外部付费 API，发送问题、标准答案和生成答案，不发送完整对话。默认按论文协议使用 `gpt-4o-mini`、温度 0，对每个非空答案判分三次并多数投票。`--use_chat` 可切换为 Chat Completions 接口；默认使用 Responses 接口。判分提示词沿用原实现，包括已有的历史异常字符。
+判分只发送问题、标准答案和生成答案，不发送完整对话。默认按论文协议使用 `gpt-4o-mini`、温度 0，每个非空答案判三票，取多数。判分可通过 `OPENAI_BASE_URL` 指定服务地址，也可用 `--use_chat` 从默认的 Responses 切换到 Chat Completions。生成阶段使用发布配置中的官方地址和 `gpt-5-mini`；两个阶段都不会自动读取本地 `.env`。判分提示词沿用原实现，包括已有的历史异常字符。
 
 空答案直接记为 WRONG。投票只统计 CORRECT／WRONG 有效标签，平票或无有效标签时记为 PARSE_FAIL；答案准确率只将 CORRECT 计入分子，PARSE_FAIL 不从分母中排除。选择准确率比较 `used_tool` 与目标来源是否一致。
 

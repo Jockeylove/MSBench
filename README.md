@@ -1,17 +1,17 @@
-<h1 align="center">MSBench</h1>
-<h3 align="center">Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents</h3>
+<p><strong>MSBench</strong> &nbsp;·&nbsp; NeurIPS 2026 &nbsp;·&nbsp; <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<p align="center">
-  Caishen Zhou · Yihong Tang · Xuefeng Bai · Kehai Chen · Min Zhang<br>
-  <sub>Harbin Institute of Technology, Shenzhen &nbsp;·&nbsp; <b>NeurIPS 2026</b></sub>
+<h1>Know Where You Stand: Memory-Source Choice<br>in&nbsp;Long-Context Dialogue&nbsp;Agents</h1>
+
+<p>
+  Caishen&nbsp;Zhou, Yihong&nbsp;Tang, Xuefeng&nbsp;Bai, Kehai&nbsp;Chen, Min&nbsp;Zhang<br>
+  <sub>Harbin Institute of Technology, Shenzhen</sub>
 </p>
 
-<p align="center">
-  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="Paper: NeurIPS 2026" height="26"></a>&nbsp;<a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="Dataset: MSBench on Hugging Face" height="26"></a>
-  <a href="#release"><img src="assets/badges/code.svg" alt="Code: generation and evaluation instructions" height="26"></a>
+<p>
+  <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="Paper: NeurIPS 2026" height="26"></a>
+  <a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="Dataset: MSBench on Hugging Face" height="26"></a>
+  <a href="#quickstart"><img src="assets/badges/quickstart.svg" alt="Quickstart: install and run MSBench" height="26"></a>
 </p>
-
-<p align="center"><sub><b>English</b> · <a href="README.zh-CN.md">简体中文</a></sub></p>
 
 ## Overview
 
@@ -60,48 +60,21 @@ The hidden preview informs source monitoring rather than being passed directly t
 
 ## Results
 
-### Main comparison reported in the paper
-
-On GPT-5-mini, MSR reaches **60.0% Answer Accuracy** and **81.7% Selection Accuracy**. These exceed the strongest non-MSR result for each metric by **12.6** and **6.3 percentage points**, respectively.
-
-| Method | Answer Accuracy | Selection Accuracy |
-| :--- | ---: | ---: |
-| No Memory | 28.0 | 50.0 |
-| RAG | 47.4 | 50.0 |
-| Prompted LLM Retrieval Gate | 46.8 | 75.4 |
-| **MSR** | **60.0** | **81.7** |
-
-All values are percentages. [Release notes](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)
-
-MSR also achieves the highest point estimates on both metrics with Gemini 3.1 Flash-Lite, Qwen3 235B-A22B, and DeepSeek V4 Pro under the shared MSBench protocol.
-
-### Transfer and efficiency
-
-<table>
-  <tr>
-    <th align="center">LongMemEval-M transfer</th>
-    <th align="center">Memory-system references</th>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/longmemeval-transfer.png" width="100%" alt="Answer and selection accuracy under the source-choice transfer setting on LongMemEval-M."></td>
-    <td width="50%"><img src="assets/memory-system-references.png" width="100%" alt="MSBench answer accuracy, per-question token cost, and latency for memory-system references."></td>
-  </tr>
-</table>
-
-The left panel evaluates LongMemEval-M under the visible/prior source boundary used in MSBench. The right panel reports native memory-system results on MSBench under their respective configurations.
-
-MSR also leads on Answer and Selection Accuracy in the **LoCoMo and QMSum source-choice evaluations**. In the controlled cost comparison, its per-question latency is comparable to the prompted gate. An **abstention extension** improves action decisions on unanswerable questions while maintaining responses to answerable controls.
+<p align="center">
+  <a href="assets/main-results-table-2.png"><img src="assets/main-results-table-2.png" width="100%" alt="Table 2 from the paper: answer and source-selection accuracy for No Memory, RAG, Prompted Gate, and MSR on GPT-5-mini, Gemini 3.1 Flash-Lite, Qwen3 235B-A22B, and DeepSeek V4 Pro."></a>
+</p>
 
 <a id="release"></a>
 
 ## Code & Data
 
-The [official MSBench release](https://huggingface.co/datasets/zzJockeylove/MSBench) uses the A/B pairing design and evaluation metrics described in the paper. This repository includes answer generation for No Memory, RAG, Prompted Gate, and MSR, plus answer judging and scoring.
+The [official MSBench release](https://huggingface.co/datasets/zzJockeylove/MSBench) uses the A/B pairing design and evaluation metrics described in the paper ([release notes](https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/RELEASE_NOTES.md)). This repository includes answer generation for No Memory, RAG, Prompted Gate, and MSR, plus answer judging and scoring.
 
 ### Layout and data format
 
 ```text
 benchmark/
+  msbench.py               Shared generate / judge / score entry point
   data/msbench.jsonl       Questions and evaluation targets
   data/scenes/*.json       Replay-checkpoint inputs for each scene
   generation/             Four answer-generation policies and their prompts
@@ -131,7 +104,9 @@ The four families describe a single detail, multiple answer components, a refere
 
 **Retrieve then abstain:** 29 B questions call for retrieving prior memory and then declining to answer. The expected source is still B.
 
-### Setup and prediction format
+<a id="quickstart"></a>
+
+### Quickstart
 
 Use Python 3.10+ and run from the repository root:
 
@@ -140,13 +115,21 @@ cd benchmark
 pip install -r requirements.txt
 ```
 
-With `OPENAI_API_KEY` set, generate predictions for one method:
+Set `OPENAI_API_KEY` in your shell. From `benchmark/`, these three commands run MSR, judge its answers, and report answer and source-selection accuracy:
 
 ```sh
-python -m generation --methods msr --out outputs/msr.jsonl
+python -m msbench generate --methods msr
+python -m msbench judge
+python -m msbench score
 ```
 
-This calls the OpenAI API. Use `--methods no_memory rag prompted_gate msr` for all four or `--limit 1` for the first question. RAG ranks all messages up to the checkpoint and sends only the top 20 to the answer model; it does not append the entire visible window. Prompted Gate and MSR retrieve from outside the visible window when they choose prior memory.
+**Switch methods in the first command only.** Choose `no_memory`, `rag`, `prompted_gate`, or `msr`; to compare all four, use `--methods no_memory rag prompted_gate msr`. No Memory answers from the visible window. RAG ranks all messages disclosed by the checkpoint and supplies only the top 20, without appending the full visible window. Prompted Gate and MSR retrieve from outside the window when they choose prior memory.
+
+**Resume by repeating the same commands.** Generation saves each completed method/question in `outputs/predictions.jsonl`. Judging saves each completed vote in `outputs/judged.votes.sqlite3`: if two of three votes are on disk, only the third is requested. You can start with `--limit 2` (one A/B pair), then remove the limit or add methods in the same folder. Judge picks up every method; score writes `outputs/metrics.csv`, with separate overall, A, and B rows for each. Generation and judging use paid APIs only for missing work; scoring is offline.
+
+Keep the whole run folder. Use one writer at a time; only an in-flight request not yet saved can be repeated after interruption. For a separate experiment, pass e.g. `--run-dir runs/comparison` to each of the three commands. Earlier release predictions and per-vote outputs can be resumed with the same data and settings via the explicit file paths below.
+
+### Prediction format and custom inputs
 
 Save predictions as JSONL, with one object per line:
 
@@ -158,14 +141,14 @@ Save predictions as JSONL, with one object per line:
 
 ### Judging and metrics
 
-Set `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`. Local `.env` files are not loaded automatically. Run the following from `benchmark`, replacing the example predictions with your own file:
+The three commands above use the same run folder automatically. To judge a predictions file produced by your own method, you can instead specify paths explicitly:
 
 ```sh
-python evaluation/judge_answers.py --in_jsonl examples/predictions.jsonl --out_csv outputs/judged.csv --out_jsonl outputs/judged.jsonl
-python evaluation/compute_metrics.py --in_csv outputs/judged.csv --out_csv outputs/metrics.csv
+python evaluation/judge_answers.py --in_jsonl my_predictions.jsonl --out_csv runs/custom/judged.csv --out_jsonl runs/custom/judged.jsonl
+python evaluation/compute_metrics.py --in_csv runs/custom/judged.csv --out_csv runs/custom/metrics.csv
 ```
 
-Judging makes paid external API calls and sends the question, reference answer, and generated answer, not the full dialogue. The paper defaults are `gpt-4o-mini`, temperature 0, and three judgments per non-empty answer with majority voting. Use `--use_chat` for Chat Completions instead of the default Responses interface. The original judge prompt is retained, including historical character artifacts.
+Judging sends the question, reference answer, and generated answer, not the full dialogue. The paper defaults are `gpt-4o-mini`, temperature 0, and three judgments per non-empty answer with majority voting. Judging optionally accepts `OPENAI_BASE_URL` and `--use_chat` for Chat Completions instead of the default Responses interface. Generation uses the release endpoint and `gpt-5-mini`; neither command loads a local `.env` automatically. The original judge prompt is retained, including historical character artifacts.
 
 Empty answers are WRONG without an API call. Voting counts valid CORRECT/WRONG labels; ties or no valid labels produce PARSE_FAIL. Only CORRECT contributes to answer accuracy's numerator; PARSE_FAIL remains in the denominator. Selection accuracy compares `used_tool` with the target source.
 

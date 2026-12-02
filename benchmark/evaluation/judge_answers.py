@@ -6,14 +6,21 @@ import csv
 import json
 import os
 import re
+import sqlite3
 import sys
 import time
+from contextlib import ExitStack, closing
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import httpx
 from pathlib import Path
 from openai import OpenAI
-from dataset import load_predictions
+if __package__:
+    from .dataset import load_predictions
+    from .progress import atomic_text, ballot_input, vote_store
+else:  # Also support the documented standalone script.
+    from dataset import load_predictions
+    from progress import atomic_text, ballot_input, vote_store
 
 
 ACCURACY_PROMPT = """
@@ -254,7 +261,7 @@ def iter_jsonl(path: str) -> Iterable[Dict[str, Any]]:
                 yield json.loads(line)
 
 
-def main() -> None:
+def main(argv=None) -> None:
     parser = argparse.ArgumentParser(
         description="MSBench answer judge with the original three-vote protocol."
     )
@@ -287,21 +294,42 @@ def main() -> None:
         default=3,
         help="Number of judge calls per item; majority vote is used for llm_label.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    api_key = os.environ.get("OPENAI_API_KEY", "")
-    base_url = args.base_url
-    if not api_key:
-        raise RuntimeError("Set OPENAI_API_KEY before running paid LLM judging.")
     input_rows = load_predictions(Path(args.dataset), Path(args.in_jsonl))
-    for output_path in (args.out_csv, args.out_jsonl):
-        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    json_path, csv_path = Path(args.out_jsonl), Path(args.out_csv)
+    if len({path.resolve() for path in (json_path, csv_path, Path(args.in_jsonl), Path(args.dataset))}) != 4:
+        parser.error("dataset, predictions, judged CSV and judged JSONL must be different files")
+    json_path.parent.mkdir(parents=True, exist_ok=True)
     use_chat = bool(args.use_chat)
+    with ExitStack() as stack:
+        db = stack.enter_context(closing(sqlite3.connect(json_path.with_suffix(".votes.sqlite3"))))
+        vote_store(db, {"model": MODEL_NAME, "prompt": ACCURACY_PROMPT, "temperature": 0,
+                        "use_chat": use_chat, "endpoint": (args.base_url or "https://api.openai.com/v1").rstrip("/")},
+                   json_path, csv_path)
+        client = None
+        def request(prompt):
+            nonlocal client
+            if client is None:
+                api_key = os.environ.get("OPENAI_API_KEY", "")
+                if not api_key:
+                    raise RuntimeError("Set OPENAI_API_KEY to request missing judge votes.")
+                http_client = stack.enter_context(httpx.Client(trust_env=True, timeout=60.0))
+                client = OpenAI(api_key=api_key, base_url=args.base_url or None, http_client=http_client)
+            resp = create_response(
+                client, model=MODEL_NAME, input=build_messages_user_only(prompt, use_chat=use_chat),
+                text={"format": {"type": "text"}}, temperature=0, use_chat=use_chat,
+            )
+            label, raw = parse_label(extract_output_text(resp))
+            return label or "PARSE_FAIL", raw
+        rows_out, new, reused = judge_rows(args, input_rows, db, request)
+    write_results(args, rows_out)
+    print(f"Judge votes requested: {new}; reused: {reused}.")
 
-    http_client = httpx.Client(trust_env=True, timeout=60.0)
-    client = OpenAI(api_key=api_key, base_url=base_url or None, http_client=http_client)
 
+def judge_rows(args, input_rows, db, request):
     rows_out: List[Dict[str, Any]] = []
+    new = reused = 0
     for idx, row in enumerate(input_rows):
         if args.max_rows and idx >= args.max_rows:
             break
@@ -314,7 +342,7 @@ def main() -> None:
 
         n_runs = max(int(args.n_runs), 1)
         labels_run: List[str] = []
-        raws_run: List[str] = []
+        raws_run: List[Optional[str]] = []
         if not generated_answer.strip():
             final_label = "WRONG"
             disagreed = False
@@ -326,18 +354,19 @@ def main() -> None:
                 gold_answer=gold_answer,
                 generated_answer=generated_answer,
             )
-            for _ in range(n_runs):
-                resp = create_response(
-                    client,
-                    model=MODEL_NAME,
-                    input=build_messages_user_only(prompt, use_chat=use_chat),
-                    text={"format": {"type": "text"}},
-                    temperature=0,
-                    use_chat=use_chat,
-                )
-                raw_text = extract_output_text(resp)
-                label, raw = parse_label(raw_text)
-                labels_run.append(label or "PARSE_FAIL")
+            key = (row["baseline"], row["question_id"], ballot_input(question, gold_answer, generated_answer))
+            saved = {i: (label, raw) for i, label, raw in db.execute(
+                "SELECT ordinal, label, raw FROM votes WHERE method=? AND qid=? AND prompt=?", key)}
+            for i in range(1, n_runs + 1):
+                if i in saved:
+                    label, raw = saved[i]
+                    reused += 1
+                else:
+                    label, raw = request(prompt)
+                    with db:
+                        db.execute("INSERT INTO votes VALUES (?, ?, ?, ?, ?, ?)", (*key, i, label, raw))
+                    new += 1
+                labels_run.append(label)
                 raws_run.append(raw)
             final_label, disagreed = majority_vote(labels_run)
 
@@ -379,7 +408,11 @@ def main() -> None:
             }
         )
 
-    with open(args.out_csv, "w", encoding="utf-8", newline="") as f:
+    return rows_out, new, reused
+
+
+def write_results(args, rows_out):
+    with atomic_text(args.out_csv) as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
@@ -415,36 +448,12 @@ def main() -> None:
         for row in rows_out:
             writer.writerow(
                 {
-                    "baseline": row.get("baseline"),
-                    "question_id": row.get("question_id"),
-                "scene_id": row.get("scene_id"),
-                "checkpoint_id": row.get("checkpoint_id"),
-                    "eval_type": row.get("eval_type"),
-                    "question": row.get("question"),
-                    "gold_answer": row.get("gold_answer"),
-                    "answer": row.get("answer"),
-                    "llm_label": row.get("llm_label"),
-                    "llm_label_prev": row.get("llm_label_prev"),
+                    **{k: row.get(k) for k in writer.fieldnames},
                     "llm_label_runs": json.dumps(row.get("llm_label_runs", []), ensure_ascii=False),
-                    "llm_runs_disagree": row.get("llm_runs_disagree"),
-                    "used_tool": row.get("used_tool"),
-                    "retrieval_expected": row.get("retrieval_expected"),
-                    "retrieval_correct": row.get("retrieval_correct"),
-                    "tokens_chat_total": row.get("tokens_chat_total"),
-                    "tokens_embed_total": row.get("tokens_embed_total"),
-                    "tokens_embed_query_total": row.get("tokens_embed_query_total"),
-                    "tokens_embed_build_shared": row.get("tokens_embed_build_shared"),
-                    "tokens_embed_total_with_build": row.get("tokens_embed_total_with_build"),
-                    "tokens_total_with_build": row.get("tokens_total_with_build"),
-                    "latency_ms_chat": row.get("latency_ms_chat"),
-                    "latency_ms_embed": row.get("latency_ms_embed"),
-                    "latency_ms_build_shared": row.get("latency_ms_build_shared"),
-                    "latency_ms_total": row.get("latency_ms_total"),
-                    "latency_ms_total_with_build": row.get("latency_ms_total_with_build"),
                 }
             )
 
-    with open(args.out_jsonl, "w", encoding="utf-8") as f:
+    with atomic_text(args.out_jsonl) as f:
         for row in rows_out:
             f.write(json.dumps(row, ensure_ascii=False))
             f.write("\n")

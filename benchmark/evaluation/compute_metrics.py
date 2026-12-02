@@ -136,11 +136,11 @@ def format_metric_1dp(value: Optional[float]) -> str:
     return f"{value:.1f}"
 
 
-def main() -> None:
+def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Compute MSBench answer/source accuracy and optional cost metrics from judged CSV.")
     parser.add_argument("--in_csv", required=True, help="Input judged CSV.")
     parser.add_argument("--out_csv", default="", help="Optional output summary CSV.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     per_base: Dict[str, Dict[str, Dict[str, Any]]] = {}
 
