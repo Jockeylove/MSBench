@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="26" viewBox="0 0 146 26" role="img" aria-labelledby="title">
+  <title id="title">Interactive Demo</title>
+  <rect x=".5" y=".5" width="145" height="25" rx="5" fill="#09645f" stroke="#095951"/>
+  <g transform="translate(8 5)" fill="none" stroke="#fff" stroke-width="1.4"><path fill="white" stroke-linejoin="round" d="M3 1.5v13L14 8z"/></g>
+  <text x="29" y="17.5" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Interactive Demo</text>
+</svg>

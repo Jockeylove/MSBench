@@ -8,6 +8,8 @@
 </p>
 
 <p>
+  <a href="https://jockeylove.github.io/MSBench/"><img src="assets/badges/project.svg" alt="Project Page" height="26"></a>
+  <a href="https://jockeylove.github.io/MSBench/demo/"><img src="assets/badges/demo.svg" alt="Interactive Demo" height="26"></a>
   <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463"><img src="assets/badges/paper.svg" alt="Paper: NeurIPS 2026" height="26"></a>
   <a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/badges/dataset.svg" alt="Dataset: MSBench on Hugging Face" height="26"></a>
   <a href="#quickstart"><img src="assets/badges/quickstart.svg" alt="Quickstart: install and run MSBench" height="26"></a>
