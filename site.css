@@ -34,7 +34,7 @@ summary{font-weight:650;color:var(--teal)}details p{margin:12px 0 0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.02rem;margin:12px 0 18px;table-layout:fixed}
 caption{text-align:left;font-weight:700}td,th{padding:12px 6px;border-bottom:1px solid var(--rule);text-align:right;line-height:1.4}
 th:first-child{text-align:left;width:25%}thead th{font-size:.94rem;color:var(--muted);vertical-align:bottom}tbody th{font-weight:500}
-td span{padding:3px 0;--value-width:2.2em;--fill:#e7eeee;--edge:#bdcdcd}
+td span{padding:3px 0;--value-width:2em;--fill:#e7eeee;--edge:#bdcdcd}
 tr:last-child td span{--fill:#bde2d9;--edge:var(--teal)}
 tr:last-child th{font-weight:bold;color:var(--teal)}
 pre{margin:0;padding:22px;background:#f3f6f7;white-space:pre-wrap;overflow-wrap:anywhere;font:.95rem/1.6 Consolas,monospace;border-radius:8px}
@@ -114,12 +114,18 @@ body:has(dialog[open]){overflow:hidden}
 .overview{margin:22px 0;font-variant-numeric:tabular-nums}
 .overview>div{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
 .overview>div:first-child{font-size:.94rem;color:var(--muted)}
-.overview b[style]{--v:var(--pct);--value-width:3.4em;--fill:#c8e7dc}
+.overview b[style]{--v:var(--pct);--value-width:3em;--fill:#c8e7dc}
 .overview b[style]:last-child{--fill:#f5dfba}
 .overview b[style],td span{display:block;text-align:right;white-space:nowrap}
 @media(min-width:721px){
-  .overview b[style],td span{display:grid;grid-template-columns:minmax(0,1fr) var(--value-width);column-gap:12px;align-items:center}
-  .overview b[style]::before,td span::before{content:"";width:var(--v);height:1.25em;background:var(--fill)}
+  .overview>div{gap:30px}
+  .overview b[style]{padding-right:6px}
+  th:first-child{width:22%}
+  td:not(:last-child),thead th:not(:first-child,:last-child){padding-right:24px}
+  /* Both tables share a zero baseline and the same upper bound (82.5%, the largest score). */
+  .overview b[style],td span{display:grid;grid-template-columns:minmax(0,1fr) var(--value-width);column-gap:9px;align-items:center}
+  .overview b[style]::before,td span::before{content:"";width:calc(var(--v) / .825);align-self:stretch;background:var(--fill)}
+  td span::before{margin-block:-3px}
   td span::before{box-shadow:inset 2px 0 var(--edge)}
 }
 #results .barline{grid-template-columns:8em 1fr}
