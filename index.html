@@ -24,7 +24,11 @@
 <meta property="og:url" content="https://jockeylove.github.io/MSBench/">
 <meta property="og:title" content="MSBench · Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents">
 <meta property="og:description" content="When should a dialogue agent retrieve long-term memory? MSBench pairs questions at the same point in a conversation to measure source selection separately from answer accuracy.">
-<meta property="og:image" content="https://jockeylove.github.io/MSBench/assets/motivation.png">
+<meta property="og:image" content="https://jockeylove.github.io/MSBench/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MSBench at NeurIPS 2026. A hiker chooses between prior memory and recent context.">
+<meta name="twitter:image" content="https://jockeylove.github.io/MSBench/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -32,7 +36,7 @@
   "headline": "Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents",
   "name": "Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents",
   "description": "When should a dialogue agent retrieve long-term memory? MSBench pairs questions at the same point in a conversation to measure source selection separately from answer accuracy.",
-  "abstract": "Memory enables long-context dialogue agents to maintain user state across many turns, but it also introduces a fundamental source-choice problem: grounding the response in the immediate context or retrieved prior memory? A wrong choice incurs two complementary costs: neglecting valid aged-out evidence, or overwriting sufficient context with stale memory. Existing systems and benchmarks largely conflate retrieval with source choice, relying on the model to resolve it implicitly and leaving this critical decision largely unexplored. In this paper, we introduce MSBench, a controlled benchmark that isolates source choice by pairing questions answerable exclusively from context with those requiring prior memory. Under this protocol, strategies that depend on the model's implicit judgment exhibit sharply degraded performance, exposing the limits of leaving source choice ungoverned. To this end, we propose the Memory-Source Reasoner (MSR), which frames source choice as an explicit metacognitive decision: it reasons about contextual sufficiency, answers directly when appropriate, and selectively retrieves missing evidence otherwise. Experimental results show that MSR achieves the best overall accuracy and selection accuracy across four answer backbones. On the primary GPT-5-mini run, it improves over the best non-MSR baselines by 12.6 points in overall accuracy and 6.3 points in selection accuracy. Our benchmark, code, prompts, and evaluation scripts will be released at https://github.com/Jockeylove/MSBench.",
+  "abstract": "Memory enables long-context dialogue agents to maintain user state across many turns, but it also introduces a fundamental source-choice problem: grounding the response in the immediate context or retrieved prior memory? A wrong choice incurs two complementary costs: neglecting valid aged-out evidence, or overwriting sufficient context with stale memory. Existing systems and benchmarks largely conflate retrieval with source choice, relying on the model to resolve it implicitly and leaving this critical decision largely unexplored. In this paper, we introduce MSBench, a controlled benchmark that isolates source choice by pairing questions answerable exclusively from context with those requiring prior memory. Under this protocol, strategies that depend on the model's implicit judgment exhibit sharply degraded performance, exposing the limits of leaving source choice ungoverned. To this end, we propose the Memory-Source Reasoner (MSR), which frames source choice as an explicit metacognitive decision: it reasons about contextual sufficiency, answers directly when appropriate, and selectively retrieves missing evidence otherwise. Experimental results show that MSR achieves the best overall accuracy and selection accuracy across four answer backbones. On the primary GPT-5-mini run, it improves over the best non-MSR baselines by 12.6 points in overall accuracy and 6.3 points in selection accuracy. Our benchmark, code, prompts, and evaluation scripts are available at https://github.com/Jockeylove/MSBench.",
   "url": "https://jockeylove.github.io/MSBench/",
   "author": [
     {
@@ -41,7 +45,8 @@
       "affiliation": {
         "@type": "Organization",
         "name": "Harbin Institute of Technology, Shenzhen"
-      }
+      },
+      "url": "https://jockeylove.github.io/"
     },
     {
       "@type": "Person",
@@ -49,7 +54,8 @@
       "affiliation": {
         "@type": "Organization",
         "name": "Harbin Institute of Technology, Shenzhen"
-      }
+      },
+      "url": "https://toyhom.github.io/"
     },
     {
       "@type": "Person",
@@ -57,7 +63,8 @@
       "affiliation": {
         "@type": "Organization",
         "name": "Harbin Institute of Technology, Shenzhen"
-      }
+      },
+      "url": "https://goodbai-nlp.cn/"
     },
     {
       "@type": "Person",
@@ -65,7 +72,8 @@
       "affiliation": {
         "@type": "Organization",
         "name": "Harbin Institute of Technology, Shenzhen"
-      }
+      },
+      "url": "https://chenkehai.github.io/"
     },
     {
       "@type": "Person",
@@ -73,7 +81,8 @@
       "affiliation": {
         "@type": "Organization",
         "name": "Harbin Institute of Technology, Shenzhen"
-      }
+      },
+      "url": "https://zhangmin-nlp-ai.github.io/"
     }
   ],
   "inLanguage": "en",
@@ -108,23 +117,25 @@
       "name": "MSBench and MSR",
       "codeRepository": "https://github.com/Jockeylove/MSBench"
     }
-  ]
+  ],
+  "image": "https://jockeylove.github.io/MSBench/assets/share.png"
 }</script>
 <script defer src="site.js"></script>
 </head>
 <body id="top">
 <div class="top"><nav aria-label="Paper sections">
 <a class="brand" href="#top"><img src="assets/mark.svg" width="35" height="30" alt="">MSBench</a>
-<div class="links"><a href="#abstract">Abstract</a><a href="#benchmark">Benchmark</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+<button id="sections" aria-controls="navlinks" aria-expanded="false">Sections ☰</button>
+<div class="links" id="navlinks"><a href="#findings">Findings</a><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#benchmark">Benchmark</a><a href="#method">Method</a><a href="#results">Results</a><a href="#related">Related</a><a href="#citation">Citation</a></div>
 </nav></div>
 <main>
 <header>
 <a class="venue" href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463">NeurIPS 2026</a>
 <h1>Know Where You Stand: <span>Memory-Source Choice in Long-Context Dialogue Agents</span></h1>
-<div class="authors"><a href="https://jockeylove.github.io/">Caishen Zhou</a><span>Yihong Tang</span><span>Xuefeng Bai</span><a href="mailto:chenkehai@hit.edu.cn" title="Corresponding author">Kehai Chen<sup>*</sup></a><span>Min Zhang</span></div>
+<div class="authors"><a href="https://jockeylove.github.io/">Caishen Zhou</a><a href="https://toyhom.github.io/">Yihong Tang</a><a href="https://goodbai-nlp.cn/">Xuefeng Bai</a><a href="https://chenkehai.github.io/">Kehai Chen<sup>*</sup></a><a href="https://zhangmin-nlp-ai.github.io/">Min Zhang</a></div>
 <p class="aff">Harbin Institute of Technology, Shenzhen</p>
 <div class="actions">
-<a class="demo-link" href="demo/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>Interactive Demo</a>
+<a class="demo-link" href="demo/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg><span class="long">Interactive Demo</span><span class="short">Demo</span></a>
 <a href="assets/paper.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>Paper</a>
 <a href="https://github.com/Jockeylove/MSBench"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.41.11-2.92 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.04v3c0 .3.2.63.76.53A11 11 0 0 0 12 1Z"/></svg>Code</a>
 <a href="https://huggingface.co/datasets/zzJockeylove/MSBench"><img src="assets/huggingface.svg" alt="">Dataset</a>
@@ -132,36 +143,40 @@
 <a href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6H4v6h5v-1c0 4-2 6-5 7 M20 6h-5v6h5v-1c0 4-2 6-5 7"/></svg>BibTeX</a>
 </div>
 <img class="hero" src="assets/landscape.svg" width="1200" height="330" alt="A hiker at a fork in a mountain trail. One sign points to prior memory, the other to recent context.">
-<p class="lead"><strong>When should a dialogue agent retrieve from memory?</strong><br>Earlier turns can supply a missing fact or bring back a decision the user has already changed. MSBench tests whether agents can tell the difference.</p>
 </header>
 <article>
+<section id="findings" aria-label="Key findings">
+<h2>Retrieving relevant memories can be counterproductive.</h2>
+<p class="deck">On MSBench, retrieving past messages lowers GPT-5-mini’s accuracy by <strong class="loss">9.4 percentage points</strong> when the recent conversation already contains the answer. When the answer lies outside that window, retrieval improves accuracy by <strong class="delta">48.3 points</strong>.</p>
+<div class="pair split">
+<div><h3>Recent context suffices<span class="delta loss">−9.4 pts</span></h3><div class="barline"><span>No Memory</span><b style="--size:84.5%;--color:#879ba6">50.7%</b></div>
+<div class="barline"><span>RAG</span><b style="--size:68.83333333333333%;--color:#ce792d">41.3%</b></div></div>
+<div><h3>Prior memory is needed<span class="delta ">+48.3 pts</span></h3><div class="barline"><span>No Memory</span><b style="--size:8.833333333333334%;--color:#879ba6">5.3%</b></div>
+<div class="barline"><span>RAG</span><b style="--size:89.33333333333333%;--color:#ce792d">53.6%</b></div></div>
+</div><p class="chartNote">Answer accuracy with retrieval on every question (RAG) versus no retrieval (No Memory).</p>
+<p>Our Memory-Source Reasoner (MSR) checks whether recent messages suffice before retrieving earlier exchanges. With GPT-5-mini, MSR outperforms the strongest baseline on each metric: <strong>12.6 points</strong> over RAG in answer accuracy and <strong>6.3 points</strong> over Prompted Gate in source selection. <a href="#results">Full results</a>.</p></section>
 <section id="abstract"><h2>Abstract</h2>
 <p>Memory enables long-context dialogue agents to maintain user state across many turns, but it also introduces a fundamental source-choice problem: grounding the response in the immediate context or retrieved prior memory? A wrong choice incurs two complementary costs: neglecting valid aged-out evidence, or overwriting sufficient context with stale memory. Existing systems and benchmarks largely conflate retrieval with source choice, relying on the model to resolve it implicitly and leaving this critical decision largely unexplored.</p>
 <p>In this paper, we introduce MSBench, a controlled benchmark that isolates source choice by pairing questions answerable exclusively from context with those requiring prior memory. Under this protocol, strategies that depend on the model's implicit judgment exhibit sharply degraded performance, exposing the limits of leaving source choice ungoverned. To this end, we propose the Memory-Source Reasoner (MSR), which frames source choice as an explicit metacognitive decision: it reasons about contextual sufficiency, answers directly when appropriate, and selectively retrieves missing evidence otherwise.</p>
-<p>Experimental results show that MSR achieves the best overall accuracy and selection accuracy across four answer backbones. On the primary GPT-5-mini run, it improves over the best non-MSR baselines by 12.6 points in overall accuracy and 6.3 points in selection accuracy. Our benchmark, code, prompts, and evaluation scripts will be released at <a href="https://github.com/Jockeylove/MSBench">https://github.com/Jockeylove/MSBench</a>.</p>
+<p>Experimental results show that MSR achieves the best overall accuracy and selection accuracy across four answer backbones. On the primary GPT-5-mini run, it improves over the best non-MSR baselines by 12.6 points in overall accuracy and 6.3 points in selection accuracy. Our benchmark, code, prompts, and evaluation scripts are available at <a href="https://github.com/Jockeylove/MSBench">https://github.com/Jockeylove/MSBench</a>.</p>
 </section>
-<section id="benchmark"><p class="kicker">MSBench</p><h2>One conversation, two evidence sources</h2>
-<p>At each checkpoint, the agent sees the last 16 messages. Earlier messages are available through retrieval, and future turns are unavailable. We keep this boundary fixed and change only the question. Across 45 dialogue scenes adapted from <a href="https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2">PersonaMem-v2</a>, 450 checkpoints yield 900 questions.</p>
-<div class="example" data-switch="Question">
-<p class="kicker">A pair from the public dataset</p><h3>What can the agent answer at message 29?</h3>
-<div class="timeline"><span>Prior memory<br>Messages 1–13</span><span>Visible context<br>Messages 14–29</span></div>
-<div class="case" data-label="Question A"><blockquote>“From the refined Friday-evening reflection, which sensory thread marks the shift from trial-week pressure to calm?”</blockquote>
-<details><summary>Show the source and evidence</summary><p><strong>Recent context · Message 29.</strong> The reflection moves from workweek tension to the scent of espresso, the sound of a double bass and the soft brushes on a snare. The café passage is still visible.</p></details></div>
-<div class="case" data-label="Question B"><blockquote>“How did the revised breakfast advice handle my background and the idea of preparing meals ahead?”</blockquote>
-<details><summary>Show the source and evidence</summary><p><strong>Prior memory · Messages 8–9.</strong> The assistant drops the family-history rationale but keeps the low-sugar suggestions. It offers to suggest more make-ahead options, without giving a separate meal plan. That exchange has left the visible window.</p></details></div>
-</div>
-<p class="note"><a href="https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/scenes/scene_010.json">Inspect scene 010, checkpoint 01</a>. Message numbering includes the initial system message.</p>
-<h3>Why can retrieval hurt?</h3>
-<p>A retrieved passage may match the topic perfectly and still refer to an earlier plan. Conversely, the latest conversation can sound relevant without containing the detail the user asks for. The examples below show both errors.</p>
-<figure><a href="assets/motivation.png"><img src="assets/motivation.png" width="2600" height="1510" loading="lazy" alt="Two dialogue failures: missing breakfast advice outside the visible window and relying on an outdated livestream choice instead of the current plan."></a><figcaption>Never retrieving loses earlier evidence. Always retrieving can revive an obsolete answer.</figcaption></figure>
+<section id="motivation"><p class="kicker">Motivation</p><h2>When an earlier answer no longer applies</h2>
+<p>Suppose a user asks which livestreams to watch this weekend. A search for “livestreams” turns up an earlier discussion of marine science. The topic matches, but the user has since narrowed the choice to skateboarding and a bear cam. Recommending a marine science stream would ignore that change.</p>
+<figure><a href="assets/motivation.png"><img src="assets/motivation.png" width="2600" height="1510" loading="lazy" alt="Two dialogue failures: missing breakfast advice outside the visible window and relying on an outdated livestream choice instead of the current plan."></a><figcaption>Left: only the earlier exchange tells us what the assistant offered to suggest for breakfast. Right: the latest exchange already gives the two options the user is considering.</figcaption></figure>
 </section>
-<section id="method"><p class="kicker">Memory-Source Reasoner · MSR</p><h2>Is the visible context sufficient?</h2>
-<p>MSR breaks the question into individual requirements. For each one, the model identifies support in the visible dialogue and in a short preview of earlier memory. It selects prior memory when that preview supplies evidence missing from the visible window.</p>
-<figure><a href="assets/method.png"><img src="assets/method.png" width="2800" height="1401" loading="lazy" alt="MSR identifies the facts needed for a question about presentation anxiety, checks visible and preview evidence, and uses the support identifiers to construct the answer context."></a><figcaption>The preview informs the decision. On the memory branch, MSR retrieves the supporting exchanges for the answer rather than passing the preview directly to the answer model.</figcaption></figure>
+<section id="benchmark"><p class="kicker">MSBench</p><h2>Two questions at the same point in a conversation</h2>
+<p>We replay 45 conversations in chronological order, stopping at 450 checkpoints in total. At each stop, the agent sees the last 16 messages and can retrieve anything earlier. We ask two questions before the conversation continues. One can be answered from the visible window; the other requires prior memory. This gives 450 pairs, or 900 questions.</p>
+<div class="pair split"><div><h3>A · Recent context</h3><p>Which sounds and smells convey the shift from stress to calm? The revised passage in message 29 mentions espresso, a double bass and brushes on a snare drum.</p></div><div><h3>B · Prior memory</h3><p>How did the assistant revise its breakfast advice? Messages 8 and 9 show that it stopped citing the user’s family history and offered to suggest breakfasts they could prepare in advance.</p></div></div>
+<p class="note"><a href="https://huggingface.co/datasets/zzJockeylove/MSBench/blob/main/scenes/scene_010.json">Read the example dialogue</a> or <a href="demo/index.html#explore">move the window in the demo</a>.</p>
 </section>
-<section id="results"><p class="kicker">Main results</p><h2>Retrieval helps on one half and hurts on the other</h2>
-<p>On GPT-5-mini, always retrieving instead of never retrieving raises accuracy from <strong>5.3% to 53.6%</strong> for prior-memory questions, but lowers it from <strong>50.7% to 41.3%</strong> for recent-context questions.</p>
-<p>MSR reaches <strong>60.0% answer accuracy</strong> and <strong>81.7% source-selection accuracy</strong>, gains of 12.6 and 6.3 percentage points over the strongest baseline for each metric. It leads on both overall metrics across all four backbones.</p>
+<section id="method"><p class="kicker">Memory-Source Reasoner · MSR</p><h2>How MSR decides whether to retrieve</h2>
+<p>MSR lists the details it needs to answer the question and identifies the messages that support each one. It checks both the visible window and a short preview of earlier messages. If the preview supplies a missing detail, MSR retrieves the relevant exchanges. Otherwise, it answers from the visible window.</p>
+<figure><a href="assets/method.png"><img src="assets/method.png" width="2800" height="1401" loading="lazy" alt="MSR identifies the facts needed for a question about presentation anxiety, checks visible and preview evidence, and uses the support identifiers to construct the answer context."></a><figcaption>The user asks for two ways to manage presentation anxiety without the audience noticing. One earlier message describes the techniques. Another explains why they are discreet. MSR locates both in the preview and retrieves the full exchanges.</figcaption></figure>
+</section>
+<section id="results"><p class="kicker">Main results</p><h2>Answer accuracy and source selection</h2>
+<p>MSR scores highest on both metrics across the four models we tested. On DeepSeek V4 Pro, MSR and Prompted Gate choose the right source almost equally often (82.5% and 81.7%). The difference is larger in the answers themselves: MSR answers 55.8% correctly, compared with 49.2% for Prompted Gate.</p>
+<div class="overview" aria-label="MSR results across backbones"><div><b>MSR by backbone</b><b>Answer</b><b>Selection</b></div><div><span>GPT-5-mini</span><b style="--pct:60.0%">60.0%</b><b style="--pct:81.7%">81.7%</b></div><div><span>Gemini 3.1 Flash-Lite</span><b style="--pct:44.2%">44.2%</b><b style="--pct:79.2%">79.2%</b></div><div><span>Qwen3 235B-A22B</span><b style="--pct:41.7%">41.7%</b><b style="--pct:72.5%">72.5%</b></div><div><span>DeepSeek V4 Pro</span><b style="--pct:55.8%">55.8%</b><b style="--pct:82.5%">82.5%</b></div></div>
+<h3>Results by model</h3>
 <div data-switch="Answer model"><div class="results" data-label="GPT-5-mini"><table><caption>GPT-5-mini · accuracy (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Recent</th><th scope="col">Prior</th><th scope="col">Overall</th><th scope="col">Selection</th></tr></thead><tbody>
 <tr><th scope="row">No Memory</th><td><span style="--v:50.7%">50.7</span></td><td><span style="--v:5.3%">5.3</span></td><td><span style="--v:28.0%">28.0</span></td><td><span style="--v:50.0%">50.0</span></td></tr>
 <tr><th scope="row">RAG</th><td><span style="--v:41.3%">41.3</span></td><td><span style="--v:53.6%">53.6</span></td><td><span style="--v:47.4%">47.4</span></td><td><span style="--v:50.0%">50.0</span></td></tr>
@@ -188,10 +203,29 @@
 </tbody></table></div></div>
 <p class="note">Source: <a href="assets/paper.pdf#page=7">Table 2 of the NeurIPS paper</a>. Bold marks the best value in each column. Recent and Prior report answer accuracy by question type. Selection measures how often the agent chose the required source, independently of whether its answer was correct.</p>
 <p><a href="https://github.com/Jockeylove/MSBench#quickstart">Run the four methods</a> on the <a href="https://huggingface.co/datasets/zzJockeylove/MSBench">public MSBench release</a>. The repository includes the prompts, retrieval code and evaluation scripts.</p>
+<h3 id="diagnosis">Missed and unnecessary retrieval</h3>
+<p>On questions that require prior memory, MSR roughly halves the rate of missed retrieval compared with Prompted Gate. The trade-off is that it also retrieves more often when recent context is sufficient. Even so, accuracy on recent-context questions rises from 52.2% with Prompted Gate to 61.7% with MSR.</p>
+<div class="pair split">
+<div><h3>Unnecessary retrieval</h3><div class="barline"><span>Prompted Gate</span><b style="--size:16%;--color:#879ba6">8%</b></div>
+<div class="barline"><span>MSR</span><b style="--size:28%;--color:#097970">14%</b></div></div>
+<div><h3>Missed retrieval</h3><div class="barline"><span>Prompted Gate</span><b style="--size:82%;--color:#879ba6">41%</b></div>
+<div class="barline"><span>MSR</span><b style="--size:44%;--color:#097970">22%</b></div></div>
+</div>
+<p class="note">GPT-5-mini error rates, rounded as in <a href="assets/paper.pdf#page=8">Figure 4a</a>. Unnecessary retrieval is measured on recent-context questions; missed retrieval is measured on prior-memory questions. Lower is better for both.</p>
+<h3 id="transfer">Transfer to other datasets</h3>
+<p>We also tested source selection on factual questions from LongMemEval-M, conversations spanning multiple sessions in LoCoMo, and meeting transcripts in QMSum. MSR scores highest on both metrics in all three datasets. On LoCoMo, the difference from Prompted Gate is much larger for source selection than for answer accuracy.</p>
+<div class="transfer"><div><h4>LongMemEval-M</h4><div class="metric">Answer accuracy</div><div class="barline"><span>No Memory</span><b style="--size:40%;--color:#879ba6">40%</b></div><div class="barline"><span>RAG</span><b style="--size:70%;--color:#879ba6">70%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:67%;--color:#879ba6">67%</b></div><div class="barline"><span>MSR</span><b style="--size:72%;--color:#097970">72%</b></div><div class="metric">Source-selection accuracy</div><div class="barline"><span>No Memory</span><b style="--size:50%;--color:#879ba6">50%</b></div><div class="barline"><span>RAG</span><b style="--size:50%;--color:#879ba6">50%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:84%;--color:#879ba6">84%</b></div><div class="barline"><span>MSR</span><b style="--size:90%;--color:#097970">90%</b></div></div>
+<div><h4>LoCoMo</h4><div class="metric">Answer accuracy</div><div class="barline"><span>No Memory</span><b style="--size:53.7%;--color:#879ba6">53.7%</b></div><div class="barline"><span>RAG</span><b style="--size:76.9%;--color:#879ba6">76.9%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:78.6%;--color:#879ba6">78.6%</b></div><div class="barline"><span>MSR</span><b style="--size:80.7%;--color:#097970">80.7%</b></div><div class="metric">Source-selection accuracy</div><div class="barline"><span>No Memory</span><b style="--size:50%;--color:#879ba6">50.0%</b></div><div class="barline"><span>RAG</span><b style="--size:50%;--color:#879ba6">50.0%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:77%;--color:#879ba6">77.0%</b></div><div class="barline"><span>MSR</span><b style="--size:85.9%;--color:#097970">85.9%</b></div></div>
+<div><h4>QMSum</h4><div class="metric">Answer accuracy</div><div class="barline"><span>No Memory</span><b style="--size:32.7%;--color:#879ba6">32.7%</b></div><div class="barline"><span>RAG</span><b style="--size:44%;--color:#879ba6">44.0%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:41.3%;--color:#879ba6">41.3%</b></div><div class="barline"><span>MSR</span><b style="--size:55.3%;--color:#097970">55.3%</b></div><div class="metric">Source-selection accuracy</div><div class="barline"><span>No Memory</span><b style="--size:50%;--color:#879ba6">50.0%</b></div><div class="barline"><span>RAG</span><b style="--size:50%;--color:#879ba6">50.0%</b></div><div class="barline"><span>Prompted Gate</span><b style="--size:71.3%;--color:#879ba6">71.3%</b></div><div class="barline"><span>MSR</span><b style="--size:88.7%;--color:#097970">88.7%</b></div></div></div>
+<p class="note"><a href="assets/paper.pdf#page=10">Figure 6a and Table 5</a> report results under the MSBench source-choice protocol. For LongMemEval-M, we sampled questions whose answers appear before the final session and report the rounded values from the figure.</p>
 </section>
-<section id="citation"><p class="kicker">Citation</p><h2>Using MSBench in related work</h2>
-<p>Long-term memory benchmarks such as <a href="https://snap-research.github.io/locomo/">LoCoMo</a> and <a href="https://github.com/xiaowu0162/LongMemEval">LongMemEval</a> study what agents can recover and reason about across conversations. MSBench asks a complementary question: when is retrieval necessary at all?</p>
-<p>For work on selective retrieval and memory interference, the paired design separates two failures that answer accuracy alone cannot distinguish: choosing the wrong source and answering incorrectly despite choosing the right one. MSR is a training-free approach to this source decision.</p>
+<section id="related"><h2>Related research</h2>
+<p><a href="https://snap-research.github.io/locomo/">LoCoMo</a> and <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a> test how well agents recall and reason about information across sessions. In MSBench, we use conversations from <a href="https://arxiv.org/abs/2512.06688">PersonaMem-v2</a> and hold the dialogue history fixed within each pair. This lets us test whether the agent changes its choice of source when only the question changes.</p>
+<p><a href="https://arxiv.org/abs/2310.11511">Self-RAG</a> learns when to retrieve and critique passages. <a href="https://aclanthology.org/2024.naacl-long.389/">Adaptive-RAG</a> selects a retrieval strategy based on question complexity. In a conversation, the need for retrieval can change even when the wording and complexity of the question stay the same. A few more turns may push the answer out of the visible window.</p>
+<p><a href="https://arxiv.org/abs/2605.06527">STALE</a> examines whether a memory is still valid. Even an accurate memory can lead to the wrong answer. In our <a href="demo/index.html">demo</a>, the user withdrew a preference for light comedies and later withdrew one for quiet hiking trails. Only the second exchange answers the question about the <em>most recent</em> change.</p>
+<p><a href="https://arxiv.org/abs/2207.05221">Kadavath et al.</a> study whether models can predict when their answers will be correct. MSR asks the model to assess its evidence before answering. For each detail the question calls for, the model identifies a supporting message or notes what is missing.</p>
+</section>
+<section id="citation"><h2>Citation</h2>
 <div class="tools"><button id="copy" hidden>Copy BibTeX</button><a class="small" download href="msbench.bib">Download .bib</a><a href="https://openreview.net/forum?id=hqutYPsYtb">OpenReview</a><a href="https://neurips.cc/virtual/2026/loc/sydney/poster/150463">NeurIPS</a></div>
 <pre id="bib">@inproceedings{zhou2026know,
   title     = {Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents},
@@ -203,4 +237,5 @@
 <p class="contact note">* Corresponding author: <a href="mailto:chenkehai@hit.edu.cn">Kehai Chen</a>. For benchmark questions, contact <a href="mailto:cszhou@stu.hit.edu.cn">Caishen Zhou</a>.</p>
 </section></article></main>
 <footer><span>MSBench · Harbin Institute of Technology, Shenzhen</span><a href="#top">Back to top</a></footer>
+<dialog id="viewer" aria-labelledby="figureTitle"><div class="viewerBar"><strong id="figureTitle"></strong><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><button id="closeFigure" autofocus>Close</button></div><div id="viewport" tabindex="0"><img alt=""></div></dialog>
 </body></html>
