@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170" role="img" aria-label="一对薄荷青开放式耳机，配弧形深青色耳挂">
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#174741" stop-opacity=".2"/><stop offset="1" stop-color="#174741" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="loop" x2=".3" y2="1">
+      <stop stop-color="#52887d"/><stop offset=".21" stop-color="#285955"/>
+      <stop offset=".68" stop-color="#143b3c"/><stop offset="1" stop-color="#0c292c"/>
+    </linearGradient>
+    <linearGradient id="end">
+      <stop stop-color="#1a4141"/><stop offset=".22" stop-color="#467870"/>
+      <stop offset=".46" stop-color="#2b5754"/><stop offset=".92" stop-color="#102c30"/>
+      <stop offset="1" stop-color="#193f40"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".85" y2=".6">
+      <stop stop-color="#d8fff0"/><stop offset=".24" stop-color="#a5efd2"/>
+      <stop offset=".66" stop-color="#62c2a7"/><stop offset=".95" stop-color="#277c70"/>
+      <stop offset="1" stop-color="#449987"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".4" y2="1">
+      <stop stop-color="#dafff0"/><stop offset=".38" stop-color="#95e6c8"/>
+      <stop offset="1" stop-color="#50b59f"/>
+    </linearGradient>
+    <linearGradient id="inner" x2=".35" y2="1">
+      <stop stop-color="#52847b"/><stop offset=".42" stop-color="#2d5957"/><stop offset="1" stop-color="#122f33"/>
+    </linearGradient>
+    <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="#0d262a"/><circle cx="1" cy="1" r=".65" fill="#52746e"/>
+    </pattern>
+    <path id="arc" d="M29 107C14 70 27 22 57 22C79 22 85 43 80 78"/>
+    <g id="hook">
+      <use href="#arc" fill="none" stroke="#143b3b" stroke-width="17" stroke-linecap="round"/>
+      <use href="#arc" transform="translate(-1 -1)" fill="none" stroke="url(#loop)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M21 77C18 52 33 16 56 17C69 17 76 26 79 36" fill="none" stroke="#bce9d8" stroke-opacity=".44" stroke-width="2.4" stroke-linecap="round"/>
+      <g transform="translate(27 99) rotate(-17)">
+        <rect x="-12" y="-21" width="24" height="52" rx="12" fill="url(#end)"/>
+        <path d="M-6-12V15" stroke="#bdeedf" stroke-opacity=".33" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-10 19Q0 23 10 19" fill="none" stroke="#081f23" stroke-opacity=".55"/>
+      </g>
+      <g transform="translate(80 68) rotate(8)">
+        <rect x="-10" y="-11" width="20" height="27" rx="5" fill="url(#body)"/>
+        <path d="M-8-9H8" stroke="#c5ffea" stroke-width="1.5"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="65" cy="143" rx="58" ry="10" fill="url(#shadow)"/>
+  <ellipse cx="176" cy="153" rx="56" ry="10" fill="url(#shadow)"/>
+  <use href="#hook"/>
+  <g transform="translate(85 99) rotate(-29)">
+    <rect x="-22" y="-35" width="47" height="73" rx="23" fill="url(#body)"/>
+    <rect x="-22" y="-35" width="41" height="67" rx="20.5" fill="url(#lid)" stroke="#409781"/>
+    <path d="M-18 4V-15Q-17-31-2-32" fill="none" stroke="#effff9" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="-8" y="-24" width="13" height="4" rx="2" fill="url(#mesh)"/>
+    <circle cx="-1" cy="18" r="2" fill="#24594f"/>
+  </g>
+  <use href="#hook" transform="translate(240 10) scale(-1 1)"/>
+  <g transform="translate(155 109) rotate(29)">
+    <rect x="-25" y="-35" width="48" height="73" rx="24" fill="url(#body)"/>
+    <rect x="-19" y="-34" width="42" height="69" rx="21" fill="url(#inner)" stroke="#85d9bc" stroke-width="1.4"/>
+    <path d="M-15-13Q-14-29 1-31" fill="none" stroke="#ceffec" stroke-opacity=".5" stroke-width="2.3" stroke-linecap="round"/>
+    <rect x="-10" y="-4" width="25" height="30" rx="12.5" fill="url(#mesh)" stroke="#68968b"/>
+    <circle cx="-3" cy="-17" r="2.3" fill="#edce83"/>
+    <circle cx="7" cy="-17" r="2.3" fill="#edce83"/>
+  </g>
+</svg>
