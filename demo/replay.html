@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should I Retrieve? · MSBench interactive demo</title>
+<meta name="description" content="Move a dialogue window, try a memory challenge and inspect recorded source decisions by four dialogue agents.">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="stories.css"></head>
+<body>
+<nav><a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="34">MSBench</a>
+<div class="modes"><a href="index.html">Shopping Demo</a><a href="#stories">Experiment Replay</a><a href="#challenge">Challenge</a><a href="../assets/paper.pdf">Paper</a><a href="zh.html" lang="zh-CN" hreflang="zh-CN" title="中文电商导购示例">中文</a></div>
+<button id="present" title="Full-screen autoplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg>Present</button></nav>
+<header><div><small>MSBench &nbsp; / &nbsp; Interactive demo</small><h1>Should I retrieve?</h1><p id="intro"></p></div></header>
+<main id="app"></main>
+<dialog id="reader" aria-labelledby="readerTitle"><div class="line"><h2 id="readerTitle">Conversation</h2><button id="close">Close</button></div><div id="transcript"></div></dialog>
+<footer><span>MSBench · NeurIPS 2026 &nbsp; / &nbsp; Offline replay</span><a href="../index.html#results">Paper results</a><a href="https://huggingface.co/datasets/zzJockeylove/MSBench">Public dataset</a><span>Dialogue adapted from <a href="https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2">PersonaMem-v2</a> by Bowen Jiang et al. Questions and labels by the MSBench authors. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Message numbering includes the initial system message.</span></footer>
+<script src="cases.js"></script><script src="runs.js"></script><script src="art.js"></script><script src="belt.js"></script><script src="route.js"></script><script src="intervention.js"></script><script src="stories.js"></script><script src="demo.js"></script>
+</body></html>

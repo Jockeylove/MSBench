@@ -29,3 +29,15 @@ footer{margin-top:24px}
 #quick{display:none}
 @media(max-width:780px){#quick{display:block;margin-top:10px;font-size:15px;font-weight:600}}
 @media(prefers-reduced-motion:no-preference){.rail i{transition:width .45s}.msg{transition:background .22s,border-color .22s}}
+.tabs{display:flex;gap:4px;align-items:center}
+.tabs a{padding:7px 12px;border-radius:22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.tabs a[aria-current]{background:var(--ink);color:white}
+.tabs a:not([aria-current]):hover{background:var(--mint)}
+:lang(en) h1{font-family:Georgia,serif}
+:lang(en) .msg span,:lang(en) .msg em{font-size:13px}
+:lang(en) .msg strong{font-size:16px;line-height:1.4}
+#buds{flex-shrink:0}
+#product>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px){nav{flex-wrap:wrap;gap:9px}.tabs{order:3;width:100%;justify-content:center}.tabs a{font-size:14px;padding:7px 9px}}
+@media(max-width:520px){.tabs{gap:2px}.tabs a{padding:7px 6px;font-size:13px;text-align:center}.line{flex-wrap:wrap;gap:7px}.jumps{flex-wrap:wrap}.jumps button{padding:6px}.legend{gap:5px 10px}#trace table{table-layout:fixed;overflow-wrap:anywhere}#trace td,#trace th{padding:6px 3px}#product{gap:4%}.msg{column-gap:3px}.msg em{text-align:right}.navtools{gap:5px}}
+@media(max-width:360px){.tabs a{font-size:12px}.brand{font-size:17px}.brand img{width:20px}}

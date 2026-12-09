@@ -1,15 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Should I Retrieve? · MSBench interactive demo</title>
-<meta name="description" content="Move a dialogue window, try a memory challenge and inspect recorded source decisions by four dialogue agents.">
-<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="stories.css"></head>
-<body>
-<nav><a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="34">MSBench</a>
-<div class="modes"><a href="#stories">Interactive Demo</a><a href="#challenge">Challenge</a><a href="../assets/paper.pdf">Paper</a><a href="zh.html" lang="zh-CN" hreflang="zh-CN" title="中文电商导购示例">中文</a></div>
-<button id="present" title="Full-screen autoplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg>Present</button></nav>
-<header><div><small>MSBench &nbsp; / &nbsp; Interactive demo</small><h1>Should I retrieve?</h1><p id="intro"></p></div></header>
-<main id="app"></main>
-<dialog id="reader" aria-labelledby="readerTitle"><div class="line"><h2 id="readerTitle">Conversation</h2><button id="close">Close</button></div><div id="transcript"></div></dialog>
-<footer><span>MSBench · NeurIPS 2026 &nbsp; / &nbsp; Offline replay</span><a href="../index.html#results">Paper results</a><a href="https://huggingface.co/datasets/zzJockeylove/MSBench">Public dataset</a><span>Dialogue adapted from <a href="https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2">PersonaMem-v2</a> by Bowen Jiang et al. Questions and labels by the MSBench authors. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Message numbering includes the initial system message.</span></footer>
-<script src="cases.js"></script><script src="runs.js"></script><script src="art.js"></script><script src="belt.js"></script><script src="route.js"></script><script src="intervention.js"></script><script src="stories.js"></script><script src="demo.js"></script>
-</body></html>
+<title>Whose headphones? · MSBench Shopping Demo</title>
+<link rel="icon" href="../assets/mark.svg"><link rel="alternate" hreflang="zh-CN" href="zh.html"><link rel="stylesheet" href="shop.css"></head>
+<script>
+function openLegacyReplay(){
+ if(/^#(stories|challenge|play|memory|explore|inspect)$/.test(location.hash))location.replace('replay.html'+location.search+location.hash);
+}
+openLegacyReplay();
+addEventListener('hashchange',openLegacyReplay);
+</script><body>
+<nav><a class="brand" href="../index.html"><img width="34" src="../assets/mark.svg" alt="">MSBench</a><div class="tabs"><a href="index.html" aria-current="page" data-zh="购物演示">Shopping Demo</a><a href="replay.html#stories" data-zh="实验回放">Experiment Replay</a><a href="replay.html#challenge" data-zh="选源挑战">Challenge</a></div><div class="navtools"><a id="lang" href="#zh">中文</a><button id="reset" data-zh="重置">Reset</button><button id="full" data-zh="全屏演示">Present</button></div></nav>
+<main>
+<header><div><small data-zh="电商导购  /  情境模拟，非模型实测">Shopping example  /  Simulation, not a model run</small><h1 data-zh="同一段对话，给谁选耳机？">Same chat. Who are we shopping for?</h1></div><button id="play" data-zh="▶　自动讲解">▶ Play tour</button></header>
+<p id="narrate" aria-live="polite"></p>
+<section class="time" aria-label="Conversation timeline" data-aria-zh="对话时间轴">
+<div class="line"><h2 id="now"></h2><div class="jumps"><button data-time="8" data-zh="本人选购">My commute</button><button data-time="32" data-zh="两题对照">Compare both</button><button data-time="48" data-zh="再过 16 条">16 messages later</button></div></div>
+<div class="ruler"><div class="rail"><i id="history"></i><i id="window"></i></div><span class="mark m8" data-zh="8 · 本人">8 · Me</span><span class="mark m28" data-zh="28 · 父亲">28 · Dad</span><input id="clock" type="range" min="1" max="48" value="32" aria-label="Move through the conversation" data-aria-zh="拖动对话进度"></div>
+<div class="legend"><span class="past" id="past"></span><span class="recent" id="recent"></span><span class="future" id="future"></span></div>
+</section>
+<section class="question"><div><small data-zh="用户追问">The question</small><h2 id="ask"></h2></div><div class="toggle" aria-label="Choose who to shop for" data-aria-zh="切换购买对象"><button data-who="dad" data-zh="给爸爸买">For Dad</button><button data-who="self" data-zh="给自己买">For me</button></div></section>
+<div class="stage">
+<section class="chat"><div class="line"><h2 data-zh="聊天记录">Conversation</h2><button id="retrieve" role="switch" aria-checked="false" data-zh="调入历史记忆">Show memory</button></div>
+<p class="hint" data-zh="仅展示两条关键消息。点选一条，看看按它推荐会怎样。">Choose a message to guide the recommendation.</p>
+<div class="messages"><button class="msg" id="self" data-pick="self"><span></span><strong></strong><em></em></button><button class="msg" id="dad" data-pick="dad"><span></span><strong></strong><em></em></button></div>
+<a id="quick" href="#product"></a>
+</section>
+<section class="answer" aria-live="polite"><div class="line"><h2 data-zh="导购建议">Recommendation</h2><span id="basis"></span></div>
+<div id="product"><img id="buds" alt=""><div><small id="use"></small><h3 id="model"></h3><b id="price"></b></div></div>
+<div id="verdict"><b id="result"></b><p id="reason"></p></div>
+<button id="msr" aria-expanded="false" data-zh="看 MSR 怎么选">How would MSR choose?</button>
+</section></div>
+<section id="trace" hidden><h2 data-zh="MSR 先核对购买对象，再找证据">How MSR checks the evidence</h2><p id="decision"></p><table><thead><tr><th data-zh="需要确认">Requirement</th><th data-zh="近期消息">Recent context</th><th data-zh="历史预览">Memory preview</th></tr></thead><tbody id="atoms"></tbody></table><p data-zh="预览只用于判断。若有一项必要信息只有历史能补上，MSR 就恢复对应问答，依据历史作答；否则用近期上下文。实际方法还会合并按问题检索的历史片段。">MSR checks a preview of earlier messages. If only memory fills a gap, MSR restores the supporting exchange and adds relevant retrieved messages. Otherwise, it answers from recent context.</p></section>
+<footer><span data-zh="购物情境为人工示例，推荐随所选证据切换。真实模型回答见实验回放。">This shopping example illustrates the decision rule. For recorded model answers, see Experiment Replay.</span> · <a href="../assets/paper.pdf" data-zh="论文">Paper</a></footer>
+</main><script src="shop.js"></script></body></html>
